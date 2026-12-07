@@ -736,7 +736,7 @@ function ncShowFront(){
  if(ncState.petting&&remaining<=0){clearTimeout(ncPetTimer);ncFinishPet();if(!ncState.playing)return;}
  ncState.warning=false;ncState.front=true;ncState.questioning=false;
  if(ncState.petting){
-  if(remaining>=200){ncFail();return;}
+  if(remaining>=100){ncFail();return;}
   // Only an actual turn from warning to front can trigger a near miss.
   ncState.questioning=true;ncSetMessage(ncTr('냥교주가 갸우뚱...? 아슬아슬하게 피했습니다!','The cat tilts its head...? A close call!'));ncRender();
   ncQuestionTimer=setTimeout(()=>{ncQuestionTimer=null;if(!ncState.playing)return;ncState.questioning=false;if(ncState.pats>=10){ncStageClear();return;}ncShowBack();},500);
